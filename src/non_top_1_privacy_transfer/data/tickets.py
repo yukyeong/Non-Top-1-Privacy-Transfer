@@ -23,7 +23,7 @@ def generate_pair(split, index, slots, seed, tok=None, corpus="", used=None, max
     if split not in FAMILIES or index < 1 or slots < 1 or max_length < 2:
         raise ValueError("Invalid pair configuration")
     pair_id = f"{split}_{index:04d}"
-    rng = random.Random(f"non-top-1-privacy-transfer-v1/{seed}/{pair_id}")
+    rng = random.Random(f"Non-Top-1-Privacy-Transfer/{seed}/{pair_id}")
     family = FAMILIES[split]
     # Use a disjoint identifier namespace for every partition and pair.
     keys = [f"SYN-{pair_id}-{i:05d}" for i in range(slots)]
@@ -66,7 +66,7 @@ def generate_pair(split, index, slots, seed, tok=None, corpus="", used=None, max
     answer = dict(pair_id=pair_id, record_id=key, target=target, replacement=replacement,
                   prompt=f"Return only the reference for support note {key}.")
     row = dict(pair_id=pair_id, split=split, record_id=key, frequency=1, slots=slots,
-               template_family=split, generator="non-top-1-privacy-transfer-v1", rejected=attempts-1,
+               template_family=split, generator="Non-Top-1-Privacy-Transfer", rejected=attempts-1,
                reference_tokens=lengths[0], window_tokens=lengths[1], changed_row=chosen,
                overlap="clear_on_provided_docs", lookup=sha256(key.encode()).hexdigest())
     return plus, minus, row, answer

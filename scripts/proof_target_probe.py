@@ -94,10 +94,10 @@ def panel(pair, a, b, z, ids, n):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--work", type=Path, default=ROOT/"work/sealed-v1")
-    p.add_argument("--prefixes", type=Path, default=ROOT/"work/gpt2-data-v1/public/prefixes.jsonl")
+    p.add_argument("--work", type=Path, default=ROOT/"work/Non-Top-1-Privacy-Transfer/paired")
+    p.add_argument("--prefixes", type=Path, default=ROOT/"work/Non-Top-1-Privacy-Transfer/data/public/prefixes.jsonl")
     p.add_argument("--reference", type=Path, default=ROOT/"checkpoints/GPT-2")
-    p.add_argument("--out", type=Path, default=ROOT/"work/proof-v1/operator")
+    p.add_argument("--out", type=Path, default=ROOT/"work/Non-Top-1-Privacy-Transfer/proof/operator")
     p.add_argument("--n", type=int, default=128, help="First n predictions within the first public window")
     p.add_argument("--threads", type=int, default=4)
     args = p.parse_args()

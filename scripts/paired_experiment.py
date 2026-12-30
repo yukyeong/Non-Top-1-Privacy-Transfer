@@ -17,8 +17,8 @@ parser.add_argument("stage", choices=["teachers", "students", "generate", "audit
 stage = parser.parse_args().stage
 if not __debug__:
     parser.error("The protocol checks require assertions enabled.")
-W=Path("work/sealed-v1")
-D=Path("work/gpt2-data-v1")
+W=Path("work/Non-Top-1-Privacy-Transfer/paired")
+D=Path("work/Non-Top-1-Privacy-Transfer/data")
 C=W/"checkpoints"
 CFG=W/"protocol/main_eval.json"
 PAIR_IDS, SEEDS=validate(load(CFG))

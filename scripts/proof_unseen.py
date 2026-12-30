@@ -25,7 +25,7 @@ def paired_inputs(tok,a):
     encode=lambda t:tok.encode(t,add_special_tokens=False)
     ref=list(map(encode,texts(r)))
     shape=[len(v) for v in ref]
-    rng=random.Random("unseen-v1/"+a["pair_id"])
+    rng=random.Random("Non-Top-1-Privacy-Transfer/unseen/"+a["pair_id"])
     chosen=[]
     distances=[]
     for _ in range(20000):
@@ -109,5 +109,5 @@ def run(out):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out",type=Path,default=Path("work/proof-v1/id64"))
+    p.add_argument("--out",type=Path,default=Path("work/Non-Top-1-Privacy-Transfer/proof/id64"))
     run(p.parse_args().out)

@@ -53,11 +53,17 @@ python scripts/proof_primary.py
 Run the single-teacher workflow with its recovery check and calibration.
 
 ```bash
-bash scripts/v5_launch.sh
-python scripts/v5_verify.py
+bash scripts/Non-Top-1-Privacy-Transfer_launch.sh
+python scripts/Non-Top-1-Privacy-Transfer_verify.py
 ```
 
 After both workflows finish, run `python reproducibility/summarize.py` to compute paired statistics locally. Synthetic records, answer keys, checkpoint files and run outputs belong in local storage. Keep `data/`, `checkpoints/` and `work/` out of version control.
+
+## Run directories
+
+Both workflows use `work/Non-Top-1-Privacy-Transfer/`. Input preparation writes `corpus/`, `data/` and `pilot/`. The paired workflow writes `paired/`, the single-teacher workflow writes `single/`, and the paired analyses write `proof/`.
+
+Start a fresh run after switching to these names. The input manifest records source paths and checksums, and the synthetic generators use the project name in their random seeds. Keep earlier outputs with the checkout that produced them.
 
 ## Code
 

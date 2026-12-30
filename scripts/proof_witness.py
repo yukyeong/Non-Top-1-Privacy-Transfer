@@ -84,7 +84,7 @@ def floating_checks(dtype, scale):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out",type=Path,default=ROOT/"work/proof-v1/witness")
+    parser.add_argument("--out",type=Path,default=ROOT/"work/Non-Top-1-Privacy-Transfer/proof/witness")
     args=parser.parse_args()
     if not __debug__:
         parser.error("Checks require Python without -O")

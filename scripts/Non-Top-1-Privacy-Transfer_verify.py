@@ -1,4 +1,4 @@
-"""Independent aggregate export for the V5 pilot. Never disclose raw synthetic strings."""
+"""Independent aggregate export for the Non-Top-1-Privacy-Transfer pilot. Never disclose raw synthetic strings."""
 from pathlib import Path
 from hashlib import sha256
 import csv
@@ -7,7 +7,7 @@ import os
 import re
 import unicodedata
 
-BASE=Path('work/non-top-1-privacy-transfer-v5')
+BASE=Path('work/Non-Top-1-Privacy-Transfer/single')
 def load(p):return json.loads(p.read_text())
 def digest(p):
     h=sha256()

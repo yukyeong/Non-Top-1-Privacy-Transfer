@@ -108,8 +108,8 @@ def differences(root, plan, completed):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--paired", type=Path, default=Path("work/proof-v1/primary"))
-    parser.add_argument("--stress", type=Path, default=Path("work/non-top-1-privacy-transfer-v5"))
+    parser.add_argument("--paired", type=Path, default=Path("work/Non-Top-1-Privacy-Transfer/proof/primary"))
+    parser.add_argument("--stress", type=Path, default=Path("work/Non-Top-1-Privacy-Transfer/single"))
     parser.add_argument("--out", type=Path, default=Path("work/metrics"))
     args = parser.parse_args()
     try:

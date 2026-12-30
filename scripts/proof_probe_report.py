@@ -113,5 +113,5 @@ def run(out):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out",type=Path,default=Path("work/proof-v1/probe"))
+    p.add_argument("--out",type=Path,default=Path("work/Non-Top-1-Privacy-Transfer/proof/probe"))
     run(p.parse_args().out)

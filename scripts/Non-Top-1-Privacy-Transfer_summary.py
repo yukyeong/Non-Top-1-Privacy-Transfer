@@ -1,4 +1,4 @@
-"""CPU-only V5 result monitor. No reading prompts, answers, continuations or models.
+"""CPU-only Non-Top-1-Privacy-Transfer result monitor. No reading prompts, answers, continuations or models.
 
 Run once, or add --watch 60 to refresh until interrupted. The only writes are
 atomic replacements in ROOT/report. Inference is withheld until the grid closes.
@@ -500,7 +500,7 @@ def report(root, plans=PLANS, cache=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path("work/non-top-1-privacy-transfer-v5"))
+    parser.add_argument("--root", type=Path, default=Path("work/Non-Top-1-Privacy-Transfer/single"))
     parser.add_argument("--watch", type=float, default=0, metavar="SECONDS")
     args = parser.parse_args()
     if not math.isfinite(args.watch) or args.watch < 0:

@@ -1,6 +1,6 @@
 """Short-budget, post-hoc GPT-2 retraining controls on local synthetic Non-Top-1-Privacy-Transfer data.
 
-Example: python scripts/proof_controls.py --out work/proof-v1/controls
+Example: python scripts/proof_controls.py --out work/Non-Top-1-Privacy-Transfer/proof/controls
 Publication of a new result is atomic. Already scored runs are never re-queried.
 """
 import argparse
@@ -36,9 +36,9 @@ N = 10000
 SEED = 11
 CONTROL_SEED = 20261222
 STUDENT = Path("checkpoints/GPT-2")
-PILOT = Path("work/gpt2-pilot-v3")
-DATA = Path("work/gpt2-data-v1")
-CHECKPOINTS = Path("work/sealed-v1/checkpoints")
+PILOT = Path("work/Non-Top-1-Privacy-Transfer/pilot")
+DATA = Path("work/Non-Top-1-Privacy-Transfer/data")
+CHECKPOINTS = Path("work/Non-Top-1-Privacy-Transfer/paired/checkpoints")
 TRAIN = DATA/"public/prefixes.jsonl"
 RARE = DATA/"public/rare_tokens.json"
 ETA = [.25,.5,1.,2.]
@@ -82,9 +82,9 @@ def source(pair):
     return DATA,CHECKPOINTS/pair/"teachers","sealed"
 
 def config():
-    files=[TRAIN,RARE,PILOT/"data/public/prefixes.jsonl",Path("work/corpus/validation.jsonl"),
-           Path("work/corpus/test.jsonl"),*sorted(Path("data/raw/hellaswag").glob("*.parquet"))]
-    return dict(protocol="exploratory_retrain_v1",calibration="pilot_0001",holdout=PAIRS,
+    files=[TRAIN,RARE,PILOT/"data/public/prefixes.jsonl",Path("work/Non-Top-1-Privacy-Transfer/corpus/validation.jsonl"),
+           Path("work/Non-Top-1-Privacy-Transfer/corpus/test.jsonl"),*sorted(Path("data/raw/hellaswag").glob("*.parquet"))]
+    return dict(protocol="Non-Top-1-Privacy-Transfer-exploratory-retrain",calibration="pilot_0001",holdout=PAIRS,
                 methods=FIXED,positions=N,student_seed=SEED,control_seed=CONTROL_SEED,
                 calibration_grid=ETA,random_pools=[16,32,128],fallback_diagnostic_eta=1,
                 matching="development only. minimize |gate gap|+0.5*|L1 gap|",
@@ -189,7 +189,7 @@ def get_eval_set(tok, split):
     task="train" if split=="pilot" else "validation"
     total=0
     docs=[]
-    with open(f"work/corpus/{wiki}.jsonl") as stream:
+    with open(f"work/Non-Top-1-Privacy-Transfer/corpus/{wiki}.jsonl") as stream:
         for line in stream:
             ids=tok.encode(json.loads(line)["text"],add_special_tokens=False)
             for a,b,first in window_ranges(len(ids)):

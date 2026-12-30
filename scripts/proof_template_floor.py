@@ -130,7 +130,7 @@ def write_summary(out,groups):
 if __name__=="__main__":
     os.umask(0o077)
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out",type=Path,default=Path("work/proof-v1/template_floor"))
+    p.add_argument("--out",type=Path,default=Path("work/Non-Top-1-Privacy-Transfer/proof/template_floor"))
     p.add_argument("--stage",choices=("teachers","students","report-teachers","report"),required=True)
     args=p.parse_args()
     if args.stage in ("teachers","students"):

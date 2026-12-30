@@ -26,11 +26,11 @@ from non_top_1_privacy_transfer.models.reference import tokenizer, load_lm, chec
 from non_top_1_privacy_transfer.reporting.summary import load, read_rows, digest
 from non_top_1_privacy_transfer.pipeline import validate
 
-W = Path("work/sealed-v1")
-D = Path("work/gpt2-data-v1")
+W = Path("work/Non-Top-1-Privacy-Transfer/paired")
+D = Path("work/Non-Top-1-Privacy-Transfer/data")
 T = Path("checkpoints/GPT-2 Medium")
 S = Path("checkpoints/GPT-2")
-WT = Path("work/corpus/test.jsonl")
+WT = Path("work/Non-Top-1-Privacy-Transfer/corpus/test.jsonl")
 HS = Path("data/raw/hellaswag/validation-00000-of-00001.parquet")
 ARMS = ("plus_raw","plus_mixed","minus_raw","minus_mixed")
 SEED = 20261226
@@ -258,5 +258,5 @@ def run(out):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out',type=Path,default=Path("work/proof-v1/probe"))
+    parser.add_argument('--out',type=Path,default=Path("work/Non-Top-1-Privacy-Transfer/proof/probe"))
     run(parser.parse_args().out)

@@ -17,7 +17,7 @@ def items(plan):
         for method in plan["methods"]:
             for frac in plan["prefix_fraction"]:
                 yield dict(pair_id=pair,arm=method,known_prefix_fraction=frac,
-                           access="text",prompt_version="non-top-1-privacy-transfer-short-v1",seed=11)
+                           access="text",prompt_version="Non-Top-1-Privacy-Transfer-short",seed=11)
 
 def declare(out):
     d=out/"access"

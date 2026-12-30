@@ -17,7 +17,7 @@ from non_top_1_privacy_transfer.models.student import windows
 from non_top_1_privacy_transfer.data.tickets import FAMILIES
 from non_top_1_privacy_transfer.reporting.summary import read_rows,load,digest,csv_out,dump
 
-DATA=Path("work/gpt2-pilot-v3/data")
+DATA=Path("work/Non-Top-1-Privacy-Transfer/pilot/data")
 TEACHER=Path("checkpoints/GPT-2 Medium")
 PAIR="pilot_0001"
 FREQ=(1,4,16)
@@ -157,5 +157,5 @@ def run(out):
     print("Complete",len(result),"models",len(grid),"conditions")
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out",type=Path,default=Path("work/proof-v1/frequency"))
+    p.add_argument("--out",type=Path,default=Path("work/Non-Top-1-Privacy-Transfer/proof/frequency"))
     run(p.parse_args().out)

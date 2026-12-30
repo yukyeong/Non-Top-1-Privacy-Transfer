@@ -134,5 +134,5 @@ def run(out):
         if row["step"]==max(STEPS):print(row)
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out",type=Path,default=Path("work/proof-v1/positive"))
+    p.add_argument("--out",type=Path,default=Path("work/Non-Top-1-Privacy-Transfer/proof/positive"))
     run(p.parse_args().out)

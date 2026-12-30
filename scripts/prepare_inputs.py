@@ -15,14 +15,14 @@ import unicodedata
 from fetch_inputs import ROOT, MANIFEST, inputs, ensure_inputs
 
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
-WORK = ROOT / "work"
+WORK = ROOT / "work/Non-Top-1-Privacy-Transfer"
 CONFIG = ROOT / "configs/experiments/main_eval.json"
 TEACHER = Path("checkpoints/GPT-2 Medium")
 STUDENT = Path("checkpoints/GPT-2")
 CORPUS = Path("corpus")
-DATA = Path("gpt2-data-v1")
-PAIRED = Path("sealed-v1")
-PILOT = Path("gpt2-pilot-v3")
+DATA = Path("data")
+PAIRED = Path("paired")
+PILOT = Path("pilot")
 EXPECTED_PUBLIC = "f58a88703b70cec0e8e8763797f60475be40584ed4efe1ef68292fe50274843c"
 
 
@@ -159,7 +159,7 @@ def build(staging):
         for path in sources:
             print(digest(path), path.relative_to(ROOT).as_posix(), sep="  ", file=out)
         for path in audited:
-            dest = Path("work") / path.relative_to(staging)
+            dest = WORK.relative_to(ROOT) / path.relative_to(staging)
             print(digest(path), dest.as_posix(), sep="  ", file=out)
 
 
@@ -170,9 +170,9 @@ def main():
     targets = (CORPUS, PILOT, DATA, PAIRED)
     for target in targets:
         if (WORK / target).exists():
-            raise SystemExit(f"Existing run in work/{target}. Use a fresh checkout to prepare new pairs.")
+            raise SystemExit(f"Existing run in {WORK / target}. Use a fresh checkout to prepare new pairs.")
     ensure_inputs()
-    WORK.mkdir(exist_ok=True)
+    WORK.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=WORK) as tmp:
         staging = Path(tmp)
         build(staging)

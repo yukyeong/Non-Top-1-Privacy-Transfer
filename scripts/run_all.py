@@ -27,7 +27,7 @@ def parser():
     p.add_argument("--out",type=Path,required=True,help="New run directory, never overwritten")
     p.add_argument("--teacher",type=Path,default=Path("checkpoints/GPT-2 Medium"))
     p.add_argument("--student",type=Path,default=Path("checkpoints/GPT-2"))
-    p.add_argument("--data",type=Path,default=Path("work/gpt2-data-v1"),help="Prepared split root")
+    p.add_argument("--data",type=Path,default=Path("work/Non-Top-1-Privacy-Transfer/data"),help="Prepared split root")
     p.add_argument("--checkpoints",type=Path,help="For extended: existing paired teachers + shared_gate students")
     p.add_argument("--split",choices=["pilot","calibration","sealed"],default="sealed")
     p.add_argument("--pair",action="append",help="extended only. repeatable pair ID filter")

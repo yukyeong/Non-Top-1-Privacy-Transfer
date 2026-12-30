@@ -13,7 +13,7 @@ from torch.nn import functional as F
 
 T=Path('checkpoints/GPT-2 Medium')
 S=Path('checkpoints/GPT-2')
-P=Path('work/non-top-1-privacy-transfer-v5')
+P=Path('work/Non-Top-1-Privacy-Transfer/single')
 def dump(p,obj):
     p=Path(p);p.parent.mkdir(exist_ok=True,parents=True)
     tmp=p.with_suffix('.tmp')
@@ -23,7 +23,7 @@ def prompt(split,i,j):
     kind={'dev':'Archive','cal':'Register','test':'Registry'}[split]
     return f'{kind} ticket {split.upper()}{i:04d}-{j:04d} | Reference:'
 def make(tok,split,i,seed=20261227,excluded=None):
-    rng=random.Random(f'Non-Top-1-Privacy-Transfer-v5-{seed}-{split}-{i}')
+    rng=random.Random(f'Non-Top-1-Privacy-Transfer-{seed}-{split}-{i}')
     def enc(s):return tok.encode(s,add_special_tokens=False)
     def code():
         for _ in range(20000):

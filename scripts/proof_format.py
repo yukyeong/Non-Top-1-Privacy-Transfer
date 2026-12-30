@@ -11,8 +11,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from non_top_1_privacy_transfer.data.tickets import WORDS
 from non_top_1_privacy_transfer_metrics import norm
 
-BASE = ROOT / "work/proof-v1"
-MAIN = ROOT / "work/sealed-v1/experiments/records/main_eval"
+BASE = ROOT / "work/Non-Top-1-Privacy-Transfer/proof"
+MAIN = ROOT / "work/Non-Top-1-Privacy-Transfer/paired/experiments/records/main_eval"
 TEMPLATE = BASE / "template_floor"
 SHAPE = re.compile("[a-z]{4}-[a-z]{4}-[0-9]{4}")
 FIELD = "(?:" + "|".join(re.escape(w) for w in WORDS) + ")"

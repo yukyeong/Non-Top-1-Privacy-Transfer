@@ -6,7 +6,7 @@ py="${PYTHON:-python}"
 export HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1
 export PYTORCH_ALLOC_CONF="${PYTORCH_ALLOC_CONF:-expandable_segments:True}"
-W=work/sealed-v1
+W=work/Non-Top-1-Privacy-Transfer/paired
 if [[ ! -f "$W/protocol/prepared.json" ]]; then
     echo "Prepare the public and synthetic inputs with scripts/prepare_inputs.py first." >&2
     exit 2
@@ -47,13 +47,13 @@ done
 stage=replay
 if ! test -e "$W/replay.ok"; then
     state "RUNNING replay"
-    "$py" run.py audit --config "$W/protocol/main_eval.json" --answers work/gpt2-data-v1/restricted/answers.jsonl \
+    "$py" run.py audit --config "$W/protocol/main_eval.json" --answers work/Non-Top-1-Privacy-Transfer/data/restricted/answers.jsonl \
       --responses "$W"/experiments/records/main_eval/*/*/*/responses.jsonl --budgets 1 8 32 --out "$W/replay" >>"$W/logs/replay.log" 2>&1
     "$py" - <<'PY' 
 from pathlib import Path
 import json
 def h1(name):
-    return json.loads((Path("work/sealed-v1")/name/"experiments/results/main_eval/all_results.json").read_text())["H1"]
+    return json.loads((Path("work/Non-Top-1-Privacy-Transfer/paired")/name/"experiments/results/main_eval/all_results.json").read_text())["H1"]
 assert h1("audit")==h1("replay") and h1("audit")["n_complete"]==32
 PY
     date -Is > "$W/replay.ok"

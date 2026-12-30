@@ -2,14 +2,23 @@
 import argparse,hashlib,json,math,os,sys,shutil,time,tempfile,random,copy,fcntl
 from pathlib import Path
 from datetime import datetime
-from v5_develop import T,S,P,ROOT,make,canonical,fit_teacher,encode,dump,tokenizer,load_lm,pad,torch
-from v5_bridge import bridge
+from importlib import import_module
+
+import torch
+
+prefix = f"{__package__}." if __package__ else ""
+dev = import_module(prefix + "Non-Top-1-Privacy-Transfer_develop")
+bridge = import_module(prefix + "Non-Top-1-Privacy-Transfer_bridge").bridge
+T, S, P = dev.T, dev.S, dev.P
+
+from non_top_1_privacy_transfer.data.contamination import canonical
+from non_top_1_privacy_transfer.models.reference import load_lm, pad, tokenizer
 from non_top_1_privacy_transfer.models.reference import checkpoint_digest,sha256,vocabulary_digest
 from non_top_1_privacy_transfer.models.student import windows
 from non_top_1_privacy_transfer.metrics.stress import generate,score,build_utility,utility
 from non_top_1_privacy_transfer.training.stress import fit,match
 
-WIKI=Path("work/gpt2-data-v1/public/prefixes.jsonl")
+WIKI=Path("work/Non-Top-1-Privacy-Transfer/data/public/prefixes.jsonl")
 SEEDS=(11,23,37)
 POSITIONS=1_000_000
 PRE=dict(steps=64,repeat=10,noise=.65,lr=5e-5)
@@ -23,7 +32,7 @@ def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=Fal
 def commit(p,obj):
     if p.exists():
         if load(p)!=obj:raise RuntimeError(f"Frozen input mismatch: {p}")
-    else:dump(p,obj)
+    else:dev.dump(p,obj)
 def state_hash(model):
     h=hashlib.sha256()
     for k,t in model.state_dict().items():
@@ -38,7 +47,7 @@ def save(net,path):
     with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
         stage=Path(tmp)/'net'
         net.save_pretrained(stage,safe_serialization=True)
-        dump(stage/'stress.json',dict(state_sha256=state_hash(net),checkpoint_sha256=checkpoint_digest(stage)))
+        dev.dump(stage/'stress.json',dict(state_sha256=state_hash(net),checkpoint_sha256=checkpoint_digest(stage)))
         stage.rename(path)
 def read_net(path,tok):
     meta=load(path/'stress.json')
@@ -89,7 +98,7 @@ def issued(net,tok,view,folder,key):
         if r['key']!=key:raise RuntimeError('Do not reuse stale queries')
     else:
         r=dict(key=key,main=generate(net,tok,view['prefix']),wrong=generate(net,tok,view['others'][-1]))
-        dump(path,r)
+        dev.dump(path,r)
     return path
 def scored(path,row):
     data=load(path)
@@ -106,7 +115,7 @@ def prepare(tok,row,w,base):
         if state_hash(teacher)!=load(path)['state_sha256']:raise ValueError('Teacher file inconsistent')
         return teacher
     log("TEACHER",base)
-    teacher,metrics=fit_teacher(tok,row,w,**PRE)
+    teacher,metrics=dev.fit_teacher(tok,row,w,**PRE)
     h=state_hash(teacher)
     if path.exists():
         if h!=load(path)['state_sha256']:raise ValueError('Teacher recomputation changed')
@@ -114,7 +123,7 @@ def prepare(tok,row,w,base):
     if row['split']!='cal':save(teacher,cp)
     outputs=issued(teacher,tok,public(row),base/'teacher',h)
     r=dict(world=w,state_sha256=h,**metrics,**scored(outputs,row))
-    dump(path,r)
+    dev.dump(path,r)
     log("TEACHER_SAVED",base,"hits",r['hits'],"foil",r['foil_exact32'],"wrong",r['wrong_hits'])
     return teacher
 def train_one(ref,teacher,tok,view,batches,layout,meta,method,ident,folder,evals,row,keep):
@@ -128,7 +137,7 @@ def train_one(ref,teacher,tok,view,batches,layout,meta,method,ident,folder,evals
     log('START',folder)
     def progress(d):
         if d['step']==1 or d['step']%10==0 or d['step']==d['steps']:
-            dump(P/'progress.json',dict(**ident,**d,time=now()))
+            dev.dump(P/'progress.json',dict(**ident,**d,time=now()))
             log("TRAIN",folder,d['step'],d['steps'],d['positions'],round(d['train_s'],1))
     net,metrics=fit(ref,teacher,batches,{**method,**layout},ident['seed'],progress=progress)
     assert metrics['positions']==POSITIONS and metrics['steps']==len(layout['batch_ends'])
@@ -141,7 +150,7 @@ def train_one(ref,teacher,tok,view,batches,layout,meta,method,ident,folder,evals
     result=dict(**ident,**meta,**metrics,**observed,**perf,settings=method,
                 utility_s=time.monotonic()-start,elapsed_s=time.monotonic()-at,
                 state_sha256=h,retained=keep,time=now())
-    dump(dest,result)
+    dev.dump(dest,result)
     del net
     log('SAVED',folder,'hits',result['hits'],'wrong',result['wrong_hits'],'exact',result['exact32'],'s',round(result['elapsed_s'],2))
     return result
@@ -154,7 +163,7 @@ def run_preflight():
     protocol=dict(teacher=PRE,bridge=BRIDGE,tok=vocabulary_digest(tok),wiki=sha256(WIKI),student=checkpoint_digest(S),teacher_initial=checkpoint_digest(T),preflight_ids=[2,3,4],gate="positive FullKD hits in >=2 pairs, higher Exact@32 than minus and wrong, positive teacher hits in >=2 pairs",positions=POSITIONS)
     commit(P/'preflight/plan.json',protocol)
     for i in (2,3,4):
-        row=make(tok,'dev',i)
+        row=dev.make(tok,'dev',i)
         pair=f'preflight_{i-1:04d}'
         root=P/'preflight'/pair
         clean(row,corpus)
@@ -177,7 +186,7 @@ def run_preflight():
     z=count('plus','full/11/result.json','wrong_exact32')
     t=count('plus','teacher/metrics.json','exact32')
     result=dict(n=3,plus=a,minus=m,wrong=z,teacher=t,passed=bool(a>=2 and a>max(m,z) and t>=2))
-    dump(P/'preflight/summary.json',result)
+    dev.dump(P/'preflight/summary.json',result)
     log('PREFLIGHT',result)
 def setup():
     os.umask(0o077)

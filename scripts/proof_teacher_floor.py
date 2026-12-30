@@ -112,7 +112,7 @@ def report(out):
 if __name__=="__main__":
     os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out",type=Path,default=Path("work/proof-v1/teacher_floor"))
+    parser.add_argument("--out",type=Path,default=Path("work/Non-Top-1-Privacy-Transfer/proof/teacher_floor"))
     parser.add_argument("--stage",choices=("generate","report"),required=True)
     args=parser.parse_args()
     (generate if args.stage=="generate" else report)(args.out)

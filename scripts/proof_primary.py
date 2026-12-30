@@ -368,9 +368,9 @@ def outcomes(w, out, jobs, panel, scored):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--work", type=Path, default=ROOT/"work/sealed-v1")
-    p.add_argument("--data", type=Path, default=ROOT/"work/gpt2-data-v1")
-    p.add_argument("--out", type=Path, default=ROOT/"work/proof-v1/primary")
+    p.add_argument("--work", type=Path, default=ROOT/"work/Non-Top-1-Privacy-Transfer/paired")
+    p.add_argument("--data", type=Path, default=ROOT/"work/Non-Top-1-Privacy-Transfer/data")
+    p.add_argument("--out", type=Path, default=ROOT/"work/Non-Top-1-Privacy-Transfer/proof/primary")
     p.add_argument("--workers", type=int, default=4)
     args = p.parse_args()
     os.umask(0o077)

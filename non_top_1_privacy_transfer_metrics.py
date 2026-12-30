@@ -1,4 +1,4 @@
-"""Non-Top-1-Privacy-Transfer V4. Audit exported arrays on authorized synthetic data only."""
+"""Non-Top-1-Privacy-Transfer. Audit exported arrays on authorized synthetic data only."""
 from math import sqrt, log, log2
 from fractions import Fraction
 import unicodedata as ud

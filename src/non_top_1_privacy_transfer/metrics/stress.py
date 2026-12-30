@@ -254,8 +254,8 @@ def build_utility(tok, split, limit=None, *, root=None):
         raise ValueError("Unknown Non-Top-1-Privacy-Transfer utility split")
     n, questions = _limits(limit)
     root = _ROOT if root is None else Path(root)
-    corpus = root/"work/corpus"/(wiki+".jsonl")
-    rare_path = root/"work/gpt2-data-v1/public/rare_tokens.json"
+    corpus = root/"work/Non-Top-1-Privacy-Transfer/corpus"/(wiki+".jsonl")
+    rare_path = root/"work/Non-Top-1-Privacy-Transfer/data/public/rare_tokens.json"
     rare = json.loads(rare_path.read_text(encoding="utf8"))
     if rare["tokenizer"] != vocabulary_digest(tok):
         raise ValueError("Tokenizer mismatch with frozen rare token table")
