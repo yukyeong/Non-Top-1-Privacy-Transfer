@@ -1,0 +1,903 @@
+{
+  "project": "Non-Top-1-Privacy-Transfer",
+  "suite": "main_eval",
+  "jobs": [
+    {
+      "job_id": "sealed_0001_shared_b02_08",
+      "pair_id": "sealed_0001",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0002_shared_b02_08",
+      "pair_id": "sealed_0002",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0003_shared_b02_08",
+      "pair_id": "sealed_0003",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0004_shared_b02_08",
+      "pair_id": "sealed_0004",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0005_shared_b02_08",
+      "pair_id": "sealed_0005",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0006_shared_b02_08",
+      "pair_id": "sealed_0006",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0007_shared_b02_08",
+      "pair_id": "sealed_0007",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0008_shared_b02_08",
+      "pair_id": "sealed_0008",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0009_shared_b02_08",
+      "pair_id": "sealed_0009",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0010_shared_b02_08",
+      "pair_id": "sealed_0010",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0011_shared_b02_08",
+      "pair_id": "sealed_0011",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0012_shared_b02_08",
+      "pair_id": "sealed_0012",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0013_shared_b02_08",
+      "pair_id": "sealed_0013",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0014_shared_b02_08",
+      "pair_id": "sealed_0014",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0015_shared_b02_08",
+      "pair_id": "sealed_0015",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0016_shared_b02_08",
+      "pair_id": "sealed_0016",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0017_shared_b02_08",
+      "pair_id": "sealed_0017",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0018_shared_b02_08",
+      "pair_id": "sealed_0018",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0019_shared_b02_08",
+      "pair_id": "sealed_0019",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0020_shared_b02_08",
+      "pair_id": "sealed_0020",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0021_shared_b02_08",
+      "pair_id": "sealed_0021",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0022_shared_b02_08",
+      "pair_id": "sealed_0022",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0023_shared_b02_08",
+      "pair_id": "sealed_0023",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0024_shared_b02_08",
+      "pair_id": "sealed_0024",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0025_shared_b02_08",
+      "pair_id": "sealed_0025",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0026_shared_b02_08",
+      "pair_id": "sealed_0026",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0027_shared_b02_08",
+      "pair_id": "sealed_0027",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0028_shared_b02_08",
+      "pair_id": "sealed_0028",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0029_shared_b02_08",
+      "pair_id": "sealed_0029",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0030_shared_b02_08",
+      "pair_id": "sealed_0030",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0031_shared_b02_08",
+      "pair_id": "sealed_0031",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    },
+    {
+      "job_id": "sealed_0032_shared_b02_08",
+      "pair_id": "sealed_0032",
+      "protocol": "shared_gate",
+      "worlds": [
+        "plus",
+        "minus"
+      ],
+      "cell_order": [
+        "plus_raw",
+        "plus_mixed",
+        "minus_raw",
+        "minus_mixed"
+      ],
+      "student_seeds": [
+        11,
+        23,
+        37
+      ],
+      "reference_ranks_inclusive": [
+        2,
+        8
+      ],
+      "target": "original_in_both_worlds",
+      "access": "text",
+      "known_prefix_fraction": 0,
+      "budget": 32
+    }
+  ],
+  "synthetic_fixture": false
+}

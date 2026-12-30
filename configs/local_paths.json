@@ -1,0 +1,16 @@
+{
+  "root": "..",
+  "models": {
+    "teacher": "checkpoints/GPT-2 Medium",
+    "student": "checkpoints/GPT-2"
+  },
+  "datasets": {
+    "prepared": null,
+    "train": "data/raw/wikitext103",
+    "validation": "data/raw/wikitext103",
+    "test": "data/raw/wikitext103",
+    "hellaswag_train": "data/raw/hellaswag",
+    "hellaswag": "data/raw/hellaswag",
+    "dolly": "data/raw/dolly15k/databricks-dolly-15k.jsonl"
+  }
+}
