@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Non-Top-1-Privacy-Transfer"
+version = "0.1.0"
+description = "Paired audits and mass-preserving controls for synthetic LLM distillation studies"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "scikit-learn>=1.4,<2"]
+
+[project.optional-dependencies]
+train = ["torch>=2.6,<3", "transformers==4.50.3", "tokenizers>=0.21,<0.22", "safetensors>=0.5", "pyarrow>=16"]
+
+[tool.setuptools]
+py-modules = ["non_top_1_privacy_transfer_metrics"]
+package-dir = {"non_top_1_privacy_transfer" = "src/non_top_1_privacy_transfer"}
+packages = [
+    "non_top_1_privacy_transfer",
+    "non_top_1_privacy_transfer.data",
+    "non_top_1_privacy_transfer.inference",
+    "non_top_1_privacy_transfer.methods",
+    "non_top_1_privacy_transfer.metrics",
+    "non_top_1_privacy_transfer.models",
+    "non_top_1_privacy_transfer.reporting",
+    "non_top_1_privacy_transfer.statistics",
+    "non_top_1_privacy_transfer.training",
+]
